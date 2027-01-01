@@ -15,11 +15,11 @@ replicas:
 # Version déployée : la promotion consiste à recopier ce tag vers l'environnement suivant
 images:
   - name: ghcr.io/ferid-saad/devsecops-portfolio
-    newTag: "1883e97"
+    newTag: "83e2b17"
   - name: ghcr.io/ferid-saad/devsecops-api
-    newTag: "1883e97"
+    newTag: "83e2b17"
   - name: ghcr.io/ferid-saad/devsecops-api-migrate
-    newTag: "1883e97"
+    newTag: "83e2b17"
 
 patches:
   - target:
