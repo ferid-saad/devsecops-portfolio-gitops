@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gitops-dev
+resources:
+  - namespace.yaml
+  - ../../base
+
+# Nombre de réplicas de cet environnement
+replicas:
+  - name: frontend
+    count: 1
+  - name: api
+    count: 1
+
+# Version déployée : la promotion consiste à recopier ce tag vers l'environnement suivant
+images:
+  - name: ghcr.io/ferid-saad/devsecops-portfolio
+    newTag: "1883e97"
+  - name: ghcr.io/ferid-saad/devsecops-api
+    newTag: "1883e97"
+  - name: ghcr.io/ferid-saad/devsecops-api-migrate
+    newTag: "1883e97"
+
+patches:
+  - target:
+      kind: Ingress
+      name: portfolio
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: gitops-dev.portfolio.local

@@ -1,0 +1,31 @@
+# Génère une application Argo CD par environnement
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: portfolio
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+          - env: production
+  template:
+    metadata:
+      name: portfolio-{{ .env }}
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/ferid-saad/devsecops-portfolio-gitops.git
+        targetRevision: main
+        path: environments/{{ .env }}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: gitops-{{ .env }}
+      syncPolicy:
+        automated:
+          prune: true # supprime du cluster ce qui est supprimé dans Git
+          selfHeal: true # annule les modifications manuelles
