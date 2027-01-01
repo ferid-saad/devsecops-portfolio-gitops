@@ -20,4 +20,10 @@ même tag dans `staging` et enfin dans `production` :
 dev -> staging -> production
 ```
 
+```bash
+bash promouvoir.sh dev <tag>
+bash promouvoir.sh staging <tag>
+bash promouvoir.sh production <tag>
+```
+
 Le Secret `portfolio-db` est créé directement dans le cluster : aucun mot de passe n'est stocké ici.
